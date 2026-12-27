@@ -27,6 +27,14 @@ export function formatCompactBDT(amount: number): string {
   return compactBdtFormatter.format(safeAmount);
 }
 
+const countFormatter = new Intl.NumberFormat("en-US");
+
+/** Formats a plain count with thousands separators, e.g. `9,878`. */
+export function formatNumber(value: number): string {
+  const safeValue = Number.isFinite(value) ? value : 0;
+  return countFormatter.format(safeValue);
+}
+
 /**
  * Calculates summary statistics for a list of monthly sales records.
  * Returns zeroed values for an empty dataset. Never mutates the input.

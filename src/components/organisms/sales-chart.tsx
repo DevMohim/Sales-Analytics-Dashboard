@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import {
   Bar,
   BarChart,
@@ -267,9 +268,11 @@ export interface SalesChartProps {
 
 /**
  * Card shell that renders the selected chart for any list of monthly sales
- * records. State-free: pass data and chart type from the parent.
+ * records. State-free: pass data and chart type from the parent. Memoised so
+ * parent re-renders that do not change the derived data or chart type (for
+ * example, typing an invalid threshold) do not re-render Recharts.
  */
-export function SalesChart({
+export const SalesChart = memo(function SalesChart({
   data,
   chartType,
   title = "Monthly Sales",
@@ -303,4 +306,4 @@ export function SalesChart({
       )}
     </section>
   );
-}
+});

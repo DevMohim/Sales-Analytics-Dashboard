@@ -18,13 +18,13 @@ export function DashboardSidebar() {
       </div>
 
       <nav aria-label="Primary" className="flex-1 px-3 py-5">
-        <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
           Menu
         </p>
         <Link
           href="/dashboard"
           aria-current="page"
-          className="flex items-center gap-3 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700"
+          className="flex items-center gap-3 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
         >
           <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
           Dashboard

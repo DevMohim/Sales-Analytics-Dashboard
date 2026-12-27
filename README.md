@@ -56,20 +56,17 @@ The project is intentionally front-end only: it uses local mock data, a lightwei
 
 ## 3. Screenshots
 
-> Screenshots will be added after the dashboard UI is implemented.
+Screenshots are captured from the production build using the mock demo datasets.
 
-| View | Preview |
-| --- | --- |
-| Dashboard — desktop (Bar chart) | _placeholder_ |
-| Dashboard — Line chart | _placeholder_ |
-| Dashboard — Pie chart | _placeholder_ |
-| Dashboard — mobile layout | _placeholder_ |
+### Desktop (1440px, Bar chart)
 
-To add screenshots, place images in `public/screenshots/` and reference them here, for example:
+![Sales Analytics Dashboard on desktop showing 2024 bar chart](public/screenshots/dashboard-desktop.png)
 
-```md
-![Dashboard on desktop](public/screenshots/dashboard-desktop.png)
-```
+### Mobile (390px)
+
+![Sales Analytics Dashboard on mobile](public/screenshots/dashboard-mobile.png)
+
+Screenshots live in `public/screenshots/`. Line and Pie charts are available from the Chart Type selector in the dashboard.
 
 ---
 
@@ -97,6 +94,7 @@ No unnecessary dependencies (state libraries, UI kits, backend services) are int
 sales-analytics-dashboard/
 │
 ├── public/
+│   └── screenshots/
 │
 ├── src/
 │   ├── app/
@@ -111,8 +109,6 @@ sales-analytics-dashboard/
 │   │   │   ├── button.tsx
 │   │   │   ├── input.tsx
 │   │   │   ├── badge.tsx
-│   │   │   ├── select.tsx
-│   │   │   ├── card.tsx
 │   │   │   └── chart-tooltip.tsx
 │   │   │
 │   │   ├── molecules/
@@ -135,7 +131,8 @@ sales-analytics-dashboard/
 │   ├── data/
 │   │   ├── sales-2022.ts
 │   │   ├── sales-2023.ts
-│   │   └── sales-2024.ts
+│   │   ├── sales-2024.ts
+│   │   └── sales-data.ts
 │   │
 │   ├── hooks/
 │   │   └── use-sales-data.ts
@@ -158,12 +155,12 @@ sales-analytics-dashboard/
 
 | Layer | Responsibility |
 | --- | --- |
-| **Atoms** | Smallest reusable UI elements: Button, Input, Badge, Select, Card, Chart Tooltip. |
+| **Atoms** | Smallest reusable UI elements: Button, Input, Badge, Chart Tooltip. |
 | **Molecules** | Focused combinations of atoms: Year Selector, Chart Type Selector, Sales Filter, Stat Card, Dashboard Header. |
 | **Organisms** | Larger reusable sections: Statistics Section, Sales Chart, Sales Overview, Dashboard Sidebar, Dashboard Header section. |
 | **Templates** | Page-level layout defining the overall dashboard structure. |
-| **Pages** | Route entry points, e.g. `/dashboard`. |
-| **Data** | Mock monthly sales records for 2022–2024, one file per year. |
+| **Pages** | Route entry points: `/` (redirects to `/dashboard`) and `/dashboard`. |
+| **Data** | Mock monthly sales records for 2022–2024, one file per year, accessed through the centralized `sales-data.ts` module. |
 | **Hooks** | `use-sales-data` holds local dashboard state (year, chart type, threshold) and memoised derived values. |
 | **Lib** | Pure utility functions: currency formatting, summary calculations, filtering, validation, `cn` class helper. |
 | **Types** | Shared TypeScript interfaces such as `SalesData`. |
@@ -175,8 +172,8 @@ sales-analytics-dashboard/
 **Prerequisites:** Node.js 18.18+ (Node 20 LTS recommended) and npm.
 
 ```bash
-git clone <repository-url>
-cd sales-analytics-dashboard
+git clone https://github.com/DevMohim/Sales-Analytics-Dashboard.git
+cd Sales-Analytics-Dashboard
 npm install
 npm run dev
 ```
@@ -269,18 +266,16 @@ Charts are built with **Recharts** inside a reusable `SalesChart` organism. The 
 
 ## 12. GitHub Repository
 
-- **Repository name:** `sales-analytics-dashboard`
-- **Repository link:** _to be added once the repository is created and pushed_ (`<repository-url>`)
+- **Repository name:** `Sales-Analytics-Dashboard` (suggested name: `sales-analytics-dashboard`)
+- **Repository link:** [https://github.com/DevMohim/Sales-Analytics-Dashboard](https://github.com/DevMohim/Sales-Analytics-Dashboard)
 
-To publish the project:
+To clone and run the project locally:
 
 ```bash
-git init
-git add .
-git commit -m "feat: sales analytics dashboard"
-git branch -M main
-git remote add origin <repository-url>
-git push -u origin main
+git clone https://github.com/DevMohim/Sales-Analytics-Dashboard.git
+cd Sales-Analytics-Dashboard
+npm install
+npm run dev
 ```
 
-Do not commit secrets, API keys, or environment credentials. Local environment files are excluded via `.gitignore`.
+No secrets, API keys, or environment credentials are committed. Environment files are excluded via `.gitignore`.

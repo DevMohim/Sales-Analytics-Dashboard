@@ -111,7 +111,8 @@ export function SalesBarChart({
             tickLine={false}
             axisLine={false}
             tickMargin={8}
-            interval={0}
+            interval="preserveStartEnd"
+            minTickGap={8}
           />
           <YAxis
             tickFormatter={formatCompactBDT}
@@ -170,7 +171,8 @@ export function SalesLineChart({
             tickLine={false}
             axisLine={false}
             tickMargin={8}
-            interval={0}
+            interval="preserveStartEnd"
+            minTickGap={8}
           />
           <YAxis
             tickFormatter={formatCompactBDT}

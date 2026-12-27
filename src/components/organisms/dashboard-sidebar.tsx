@@ -17,7 +17,10 @@ export function DashboardSidebar() {
         </div>
       </div>
 
-      <nav aria-label="Primary" className="flex-1 px-3 py-4">
+      <nav aria-label="Primary" className="flex-1 px-3 py-5">
+        <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Menu
+        </p>
         <Link
           href="/dashboard"
           aria-current="page"

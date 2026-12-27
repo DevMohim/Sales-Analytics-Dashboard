@@ -39,11 +39,11 @@ export function SalesFilter({
   const isResetDisabled = value.trim() === "";
 
   return (
-    <div className={cn("flex flex-col gap-3", className)}>
-      <div className="flex items-center justify-between gap-3">
+    <div className={cn("flex flex-col", className)}>
+      <div className="flex min-h-5 flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <label
           htmlFor={inputId}
-          className="text-sm font-medium text-slate-700"
+          className="text-xs font-medium uppercase tracking-wide text-slate-500"
         >
           Minimum monthly sales (BDT)
         </label>
@@ -54,8 +54,8 @@ export function SalesFilter({
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-        <div className="flex-1">
+      <div className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-start">
+        <div className="min-w-0 flex-1">
           <Input
             id={inputId}
             value={value}
@@ -72,7 +72,7 @@ export function SalesFilter({
           variant="secondary"
           onClick={onReset}
           disabled={isResetDisabled}
-          className="shrink-0"
+          className="w-full shrink-0 sm:w-auto"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
           Reset
@@ -83,7 +83,7 @@ export function SalesFilter({
         id={messageId}
         role={hasError ? "alert" : undefined}
         className={cn(
-          "text-xs",
+          "mt-1.5 text-xs",
           hasError ? "text-red-600" : "text-slate-500",
         )}
       >

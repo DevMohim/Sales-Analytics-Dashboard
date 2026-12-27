@@ -38,24 +38,28 @@ export function StatCard({
       )}
     >
       <div className="flex items-start justify-between gap-4">
-        <h3 className="text-sm font-medium text-slate-500">{title}</h3>
+        <h3 className="min-w-0 pt-1 text-sm font-medium text-slate-500">
+          {title}
+        </h3>
         {Icon ? (
           <span
             className={cn(
-              "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+              "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
               statCardAccents[accent],
             )}
           >
-            <Icon className="h-5 w-5" aria-hidden="true" />
+            <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
           </span>
         ) : null}
       </div>
 
-      <p className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+      <p className="mt-3 text-xl font-semibold tracking-tight text-slate-900 tabular-nums sm:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl">
         {value}
       </p>
 
-      {hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
+      {hint ? (
+        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{hint}</p>
+      ) : null}
     </article>
   );
 }

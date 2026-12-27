@@ -23,7 +23,7 @@ export function YearSelector({
       role="group"
       aria-label="Select sales year"
       className={cn(
-        "inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm",
+        "flex w-full rounded-xl border border-slate-200 bg-slate-50/60 p-1 sm:inline-flex sm:w-auto",
         className,
       )}
     >
@@ -37,7 +37,7 @@ export function YearSelector({
             variant={isSelected ? "primary" : "ghost"}
             aria-pressed={isSelected}
             onClick={() => onChange(year)}
-            className="min-w-16"
+            className="min-w-16 flex-1 sm:flex-none"
           >
             {year}
           </Button>

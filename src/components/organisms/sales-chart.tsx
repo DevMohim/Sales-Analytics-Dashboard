@@ -38,7 +38,7 @@ const CHART_COLORS = [
   "#ec4899",
 ] as const;
 
-const AXIS_TICK = { fill: "#64748b", fontSize: 12 } as const;
+const AXIS_TICK = { fill: "#64748b", fontSize: 11 } as const;
 const AXIS_TICK_SMALL = { fill: "#64748b", fontSize: 11 } as const;
 const GRID_STROKE = "#e2e8f0";
 const LEGEND_STYLE = { fontSize: 12, color: "#475569" } as const;
@@ -235,9 +235,9 @@ export function SalesPieChart({
             dataKey="sales"
             nameKey="month"
             cx="50%"
-            cy="44%"
-            innerRadius="48%"
-            outerRadius="72%"
+            cy="42%"
+            innerRadius="44%"
+            outerRadius="66%"
             paddingAngle={2}
             stroke="#ffffff"
             strokeWidth={2}
@@ -282,9 +282,14 @@ export function SalesChart({
         className,
       )}
     >
-      <header className="mb-4">
-        <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-        <p className="mt-1 text-sm text-slate-500">{description}</p>
+      <header className="mb-5 flex items-start gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+          <ChartColumn className="h-[18px] w-[18px]" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h2 className="text-base font-semibold text-slate-900">{title}</h2>
+          <p className="mt-0.5 text-sm text-slate-500">{description}</p>
+        </div>
       </header>
 
       {chartType === "bar" ? (

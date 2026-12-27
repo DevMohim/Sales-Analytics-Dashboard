@@ -32,7 +32,7 @@ export function ChartTypeSelector({
       role="group"
       aria-label="Select chart type"
       className={cn(
-        "inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm",
+        "flex w-full rounded-xl border border-slate-200 bg-slate-50/60 p-1 sm:inline-flex sm:w-auto",
         className,
       )}
     >
@@ -46,6 +46,7 @@ export function ChartTypeSelector({
             variant={isSelected ? "primary" : "ghost"}
             aria-pressed={isSelected}
             onClick={() => onChange(option)}
+            className="flex-1 sm:flex-none"
           >
             <Icon className="h-4 w-4" aria-hidden="true" />
             {label}

@@ -52,37 +52,42 @@ export function SalesOverview({ className }: SalesOverviewProps) {
         aria-label="Dashboard controls"
         className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
       >
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Dashboard Controls
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Choose a year and chart type, or set a minimum monthly sales
-              threshold.
-            </p>
+        <div className="grid gap-5 xl:grid-cols-[auto_minmax(0,1fr)] xl:items-start xl:gap-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:gap-5">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Year
+              </p>
+              <YearSelector
+                years={years}
+                value={selectedYear}
+                onChange={setSelectedYear}
+                className="mt-1.5"
+              />
+            </div>
+
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Chart type
+              </p>
+              <ChartTypeSelector
+                value={chartType}
+                onChange={setChartType}
+                className="mt-1.5"
+              />
+            </div>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <YearSelector
-              years={years}
-              value={selectedYear}
-              onChange={setSelectedYear}
+          <div className="border-t border-slate-100 pt-5 xl:border-l xl:border-t-0 xl:pl-6 xl:pt-0">
+            <SalesFilter
+              value={thresholdInput}
+              error={thresholdError}
+              matchedCount={filteredData.length}
+              totalCount={yearData.length}
+              onChange={setThresholdInput}
+              onReset={resetFilter}
             />
-            <ChartTypeSelector value={chartType} onChange={setChartType} />
           </div>
-        </div>
-
-        <div className="mt-5 border-t border-slate-100 pt-5">
-          <SalesFilter
-            value={thresholdInput}
-            error={thresholdError}
-            matchedCount={filteredData.length}
-            totalCount={yearData.length}
-            onChange={setThresholdInput}
-            onReset={resetFilter}
-            className="max-w-2xl"
-          />
         </div>
       </section>
 

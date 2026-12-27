@@ -12,7 +12,7 @@ export type StatCardAccent = keyof typeof statCardAccents;
 export interface StatCardProps {
   /** Short metric name, e.g. "Total Revenue". */
   title: string;
-  /** Pre-formatted metric value, e.g. "BDT 10,546,000". */
+  /** Pre-formatted metric value, e.g. "$87,884". */
   value: string;
   /** Optional supporting text shown below the value. */
   hint?: string;

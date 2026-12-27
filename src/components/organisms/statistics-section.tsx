@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { StatCard, type StatCardAccent } from "@/components/molecules/stat-card";
 import { cn } from "@/lib/utils";
-import { formatBDT, formatNumber } from "@/lib/sales-utils";
+import { formatNumber, formatUSD } from "@/lib/sales-utils";
 import type { SalesSummary, SalesYear } from "@/types/sales";
 
 export interface StatisticsSectionProps {
@@ -36,7 +36,7 @@ export function StatisticsSection({
   const cards: StatisticsCard[] = [
     {
       title: "Total Revenue",
-      value: formatBDT(summary.totalRevenue),
+      value: formatUSD(summary.totalRevenue),
       hint: `${year} · ${summary.monthCount} of ${totalMonths} months included`,
       icon: CircleDollarSign,
       accent: "indigo",
@@ -50,7 +50,7 @@ export function StatisticsSection({
     },
     {
       title: "Average Monthly Revenue",
-      value: formatBDT(summary.averageMonthlyRevenue),
+      value: formatUSD(summary.averageMonthlyRevenue),
       hint: "Average revenue per displayed month",
       icon: TrendingUp,
       accent: "slate",

@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { formatBDT } from "@/lib/sales-utils";
+import { formatUSD } from "@/lib/sales-utils";
 
 export type ChartTooltipValue =
   | number
@@ -17,7 +17,7 @@ export interface ChartTooltipProps {
   active?: boolean;
   label?: string | number;
   payload?: ReadonlyArray<ChartTooltipEntry>;
-  /** Formats numeric values. Defaults to full BDT currency formatting. */
+  /** Formats numeric values. Defaults to full USD currency formatting. */
   valueFormatter?: (value: number) => string;
   className?: string;
 }
@@ -46,7 +46,7 @@ export function ChartTooltip({
   active,
   label,
   payload,
-  valueFormatter = formatBDT,
+  valueFormatter = formatUSD,
   className,
 }: ChartTooltipProps) {
   if (!active || !payload || payload.length === 0) {

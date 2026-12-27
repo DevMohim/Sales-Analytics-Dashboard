@@ -15,7 +15,7 @@ export default function DashboardPage() {
       <div className="space-y-6">
         <DashboardHeader
           title="Sales Dashboard"
-          description="Explore yearly revenue, orders, and monthly sales trends for 2022, 2023, and 2024. All figures are mock demo data in Bangladeshi Taka (BDT)."
+          description="Explore yearly revenue, orders, and monthly sales trends for 2022, 2023, and 2024. All figures are mock demo data in US Dollars (USD)."
         />
         <SalesOverview />
       </div>

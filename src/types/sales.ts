@@ -6,7 +6,7 @@ export type ChartType = "bar" | "line" | "pie";
 
 /**
  * A single monthly sales record.
- * All monetary values are in Bangladeshi Taka (BDT).
+ * All monetary values are in US Dollars (USD).
  */
 export interface SalesData {
   month: string;

@@ -19,7 +19,7 @@ import {
 import { ChartColumn } from "lucide-react";
 import { ChartTooltip, type ChartTooltipProps } from "@/components/atoms/chart-tooltip";
 import { cn } from "@/lib/utils";
-import { formatBDT, formatCompactBDT } from "@/lib/sales-utils";
+import { formatCompactUSD, formatUSD } from "@/lib/sales-utils";
 import type { ChartType, SalesData } from "@/types/sales";
 
 const DEFAULT_CHART_HEIGHT = 320;
@@ -55,7 +55,7 @@ function renderSalesTooltip(props: ChartTooltipProps) {
       active={props.active}
       label={props.label}
       payload={props.payload}
-      valueFormatter={formatBDT}
+      valueFormatter={formatUSD}
     />
   );
 }
@@ -116,7 +116,7 @@ export function SalesBarChart({
             minTickGap={8}
           />
           <YAxis
-            tickFormatter={formatCompactBDT}
+            tickFormatter={formatCompactUSD}
             tick={AXIS_TICK_SMALL}
             tickLine={false}
             axisLine={false}
@@ -136,7 +136,7 @@ export function SalesBarChart({
           />
           <Bar
             dataKey="sales"
-            name="Sales (BDT)"
+            name="Sales (USD)"
             fill="#4f46e5"
             radius={[6, 6, 0, 0]}
             maxBarSize={44}
@@ -176,7 +176,7 @@ export function SalesLineChart({
             minTickGap={8}
           />
           <YAxis
-            tickFormatter={formatCompactBDT}
+            tickFormatter={formatCompactUSD}
             tick={AXIS_TICK_SMALL}
             tickLine={false}
             axisLine={false}
@@ -197,7 +197,7 @@ export function SalesLineChart({
           <Line
             type="monotone"
             dataKey="sales"
-            name="Sales (BDT)"
+            name="Sales (USD)"
             stroke="#4f46e5"
             strokeWidth={2.5}
             dot={{ r: 3, fill: "#4f46e5", strokeWidth: 0 }}
@@ -276,7 +276,7 @@ export const SalesChart = memo(function SalesChart({
   data,
   chartType,
   title = "Monthly Sales",
-  description = "Monthly sales revenue in Bangladeshi Taka (BDT).",
+  description = "Monthly sales revenue in US Dollars (USD).",
   className,
 }: SalesChartProps) {
   return (

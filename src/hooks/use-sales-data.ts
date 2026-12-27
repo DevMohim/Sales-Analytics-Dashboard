@@ -28,7 +28,7 @@ export interface UseSalesDataResult {
   /** Raw text entered in the threshold input. */
   thresholdInput: string;
   setThresholdInput: (value: string) => void;
-  /** Parsed threshold in BDT, or null when no valid threshold is active. */
+  /** Parsed threshold in USD, or null when no valid threshold is active. */
   thresholdValue: number | null;
   /** Validation message for the threshold input, or null when valid. */
   thresholdError: string | null;

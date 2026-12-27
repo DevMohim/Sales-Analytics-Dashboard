@@ -1,30 +1,30 @@
 import type { SalesData, SalesSummary } from "@/types/sales";
 
-/** Currency formatter for Bangladeshi Taka (BDT), rounded to whole Taka. */
-const bdtFormatter = new Intl.NumberFormat("en-BD", {
+/** Currency formatter for US Dollars (USD), rounded to whole dollars. */
+const usdFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
-  currency: "BDT",
+  currency: "USD",
   maximumFractionDigits: 0,
 });
 
-/** Compact BDT formatter for chart axes, e.g. `BDT 742K`. */
-const compactBdtFormatter = new Intl.NumberFormat("en-BD", {
+/** Compact USD formatter for chart axes, e.g. `$6.2K`. */
+const compactUsdFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
-  currency: "BDT",
+  currency: "USD",
   notation: "compact",
   maximumFractionDigits: 1,
 });
 
-/** Formats a numeric amount as BDT currency, e.g. `BDT 742,000`. */
-export function formatBDT(amount: number): string {
+/** Formats a numeric amount as USD currency, e.g. `$6,183`. */
+export function formatUSD(amount: number): string {
   const safeAmount = Number.isFinite(amount) ? amount : 0;
-  return bdtFormatter.format(safeAmount);
+  return usdFormatter.format(safeAmount);
 }
 
-/** Formats a numeric amount as compact BDT currency, e.g. `BDT 742K`. */
-export function formatCompactBDT(amount: number): string {
+/** Formats a numeric amount as compact USD currency, e.g. `$6.2K`. */
+export function formatCompactUSD(amount: number): string {
   const safeAmount = Number.isFinite(amount) ? amount : 0;
-  return compactBdtFormatter.format(safeAmount);
+  return compactUsdFormatter.format(safeAmount);
 }
 
 const countFormatter = new Intl.NumberFormat("en-US");

@@ -7,7 +7,7 @@ import { SalesChart } from "@/components/organisms/sales-chart";
 import { StatisticsSection } from "@/components/organisms/statistics-section";
 import { useSalesData } from "@/hooks/use-sales-data";
 import { cn } from "@/lib/utils";
-import { formatBDT } from "@/lib/sales-utils";
+import { formatUSD } from "@/lib/sales-utils";
 
 export interface SalesOverviewProps {
   className?: string;
@@ -37,8 +37,8 @@ export function SalesOverview({ className }: SalesOverviewProps) {
 
   const chartDescription =
     thresholdValue !== null && thresholdValue > 0
-      ? `Monthly revenue for ${selectedYear} with sales of at least ${formatBDT(thresholdValue)}.`
-      : `Monthly sales revenue for ${selectedYear} in Bangladeshi Taka (BDT).`;
+      ? `Monthly revenue for ${selectedYear} with sales of at least ${formatUSD(thresholdValue)}.`
+      : `Monthly sales revenue for ${selectedYear} in US Dollars (USD).`;
 
   return (
     <div className={cn("space-y-6", className)}>

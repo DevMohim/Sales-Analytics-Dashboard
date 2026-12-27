@@ -17,7 +17,7 @@ The dashboard is available at [`/dashboard`](http://localhost:3000/dashboard); t
 3. Switch between Bar, Line, and Pie charts.
 4. Enter a minimum monthly sales amount to filter which months are displayed, with validation, a match counter, and a Reset button.
 
-Everything runs on the client with local React state; there is no backend, database, authentication, or global state library.
+Dashboard state lives entirely in local React state on the client; there is no backend, database, authentication, or global state library. All monetary values are in **US Dollars (USD)**.
 
 ---
 
@@ -27,11 +27,11 @@ Everything runs on the client with local React state; there is no backend, datab
 - **Dynamic statistics** — Total Revenue, Total Orders, and Average Monthly Revenue are computed from the displayed monthly records (never hardcoded). The cards also show how many of the year's 12 months are included.
 - **Interactive charts** — Bar, Line, and Pie charts rendered with Recharts, each with:
   - Responsive sizing via `ResponsiveContainer`
-  - Custom tooltip showing the month and BDT revenue
+  - Custom tooltip showing the month and USD revenue
   - Legend (series legend for Bar/Line, month legend for Pie)
-  - BDT currency formatting (full values in tooltips, compact values on the Y axis)
+  - USD currency formatting (full values in tooltips, compact values on the Y axis)
   - A clear empty state when no months match
-- **Custom sales threshold filter** — enter a minimum monthly sales amount in BDT:
+- **Custom sales threshold filter** — enter a minimum monthly sales amount in USD:
   - Only months with `sales >= threshold` are shown
   - Applies to every chart type, the statistics cards, and the month count
   - The threshold is kept when switching years or chart types
@@ -232,13 +232,13 @@ Run `npm run build` before `npm start`. Avoid running `npm run dev` and `npm run
 ```ts
 export interface SalesData {
   month: string;
-  sales: number;  // monthly revenue in Bangladeshi Taka (BDT)
+  sales: number;  // monthly revenue in US Dollars (USD)
   orders: number; // number of orders in the month
 }
 ```
 
 - **Nature of the data:** realistic-looking demo values created for this project, with seasonal patterns (for example spring and November–December peaks) and gradual year-over-year growth. They are **not** real sales data and were **not** downloaded from Kaggle.
-- **Currency:** all revenue values are in BDT and formatted with `Intl.NumberFormat` (`en-BD`).
+- **Currency:** all revenue values are in USD and formatted with `Intl.NumberFormat` (`en-US`, `currency: "USD"`). The mock figures were derived from illustrative BDT amounts at a **fixed demo rate of 1 USD = 120 BDT** and rounded to whole dollars; this is not a live exchange rate.
 - **Access layer:** components and hooks never import year files directly. They use `src/data/sales-data.ts`:
 
 | Export | Purpose |
@@ -251,8 +251,8 @@ export interface SalesData {
 To connect a real API later, replace the implementation of these functions without touching the UI.
 
 - **Utilities (`src/lib/sales-utils.ts`):**
-  - `formatBDT(amount)` — full currency, e.g. `BDT 742,000`
-  - `formatCompactBDT(amount)` — compact axis labels, e.g. `BDT 742K`
+  - `formatUSD(amount)` — full currency, e.g. `$6,183`
+  - `formatCompactUSD(amount)` — compact axis labels, e.g. `$6.2K`
   - `formatNumber(value)` — thousands-separated counts, e.g. `12,476`
   - `calculateSalesSummary(data)` — totals and average; returns zeros for an empty dataset
   - `filterByMinimumSales(data, minimum)` — records with `sales >= minimum`; `null`/non-finite/non-positive thresholds return all records
@@ -260,11 +260,11 @@ To connect a real API later, replace the implementation of these functions witho
 
 - **Current totals (unfiltered):**
 
-| Year | Total Revenue (BDT) | Total Orders | Average Monthly Revenue (BDT) |
+| Year | Total Revenue (USD) | Total Orders | Average Monthly Revenue (USD) |
 | --- | --- | --- | --- |
-| 2022 | 10,546,000 | 9,878 | 878,833 |
-| 2023 | 12,207,000 | 11,135 | 1,017,250 |
-| 2024 | 14,164,000 | 12,476 | 1,180,333 |
+| 2022 | $87,884 | 9,878 | $7,324 |
+| 2023 | $101,725 | 11,135 | $8,477 |
+| 2024 | $118,034 | 12,476 | $9,836 |
 
 ---
 
@@ -283,9 +283,9 @@ Shared details:
 
 - **Props-driven:** every chart accepts `data: readonly SalesData[]`, optional `height` (default `320`), and `className`. They hold no dashboard state.
 - **Responsiveness:** each chart is wrapped in Recharts' `ResponsiveContainer` with `width="100%"` and a fixed pixel height. Month ticks are shortened to three letters and thin out automatically on narrow screens.
-- **Tooltip:** `ChartTooltip` (`src/components/atoms/chart-tooltip.tsx`) renders the month, a colour marker, the series name, and the value formatted as full BDT (for example, `January · Sales (BDT) · BDT 742,000`). The Pie chart tooltip shows the month and BDT amount.
-- **Legends:** Bar and Line charts show a `Sales (BDT)` legend; the Pie chart lists the displayed months.
-- **Axes:** the X axis shows month names, the Y axis uses compact BDT ticks (`BDT 0`, `BDT 400K`, `BDT 1.2M`, …), and horizontal gridlines use a dashed slate stroke.
+- **Tooltip:** `ChartTooltip` (`src/components/atoms/chart-tooltip.tsx`) renders the month, a colour marker, the series name, and the value formatted as full USD (for example, `January · Sales (USD) · $8,183`). The Pie chart tooltip shows the month and USD amount.
+- **Legends:** Bar and Line charts show a `Sales (USD)` legend; the Pie chart lists the displayed months.
+- **Axes:** the X axis shows month names, the Y axis uses compact USD ticks (for example, `$0`, `$3.5K`, `$7K`, `$10.5K`, `$14K` for the 2024 dataset), and horizontal gridlines use a dashed slate stroke.
 - **Empty state:** if `data` is empty (for example, a threshold above every month), every chart renders a dashed panel with an icon and “No sales data to display” instead of an empty plot.
 - **Selection logic:** `SalesChart` chooses the chart with a simple `chartType` check (`"bar"`, `"line"`, `"pie"`). The same filtered dataset is passed to whichever chart is active, so all three respond identically to year and threshold changes.
 

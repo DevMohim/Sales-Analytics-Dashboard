@@ -45,7 +45,7 @@ export function SalesFilter({
           htmlFor={inputId}
           className="text-xs font-medium uppercase tracking-wide text-slate-500"
         >
-          Minimum monthly sales (BDT)
+          Minimum monthly sales (USD)
         </label>
         {showCount ? (
           <Badge variant={matchedCount === 0 ? "danger" : "primary"}>
@@ -60,7 +60,7 @@ export function SalesFilter({
             id={inputId}
             value={value}
             onChange={(event) => onChange(event.target.value)}
-            placeholder="e.g. 1000000"
+            placeholder="e.g. 8000"
             inputMode="decimal"
             autoComplete="off"
             invalid={hasError}

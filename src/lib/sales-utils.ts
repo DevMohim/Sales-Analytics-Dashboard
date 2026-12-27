@@ -7,10 +7,24 @@ const bdtFormatter = new Intl.NumberFormat("en-BD", {
   maximumFractionDigits: 0,
 });
 
+/** Compact BDT formatter for chart axes, e.g. `BDT 742K`. */
+const compactBdtFormatter = new Intl.NumberFormat("en-BD", {
+  style: "currency",
+  currency: "BDT",
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
 /** Formats a numeric amount as BDT currency, e.g. `BDT 742,000`. */
 export function formatBDT(amount: number): string {
   const safeAmount = Number.isFinite(amount) ? amount : 0;
   return bdtFormatter.format(safeAmount);
+}
+
+/** Formats a numeric amount as compact BDT currency, e.g. `BDT 742K`. */
+export function formatCompactBDT(amount: number): string {
+  const safeAmount = Number.isFinite(amount) ? amount : 0;
+  return compactBdtFormatter.format(safeAmount);
 }
 
 /**
